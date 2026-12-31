@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pocket Pantry（ポケットパントリー） 〜迷わない買い物生活〜</title>
+  <!-- ファビコン＆ホーム画面用アイコン（明るいセージグリーン×買い物カゴSVG） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23A7BEA9'/%3E%3Cpath d='M36 62L48 34C50 29 54 27 59 27H69C74 27 78 29 80 34L92 62' fill='none' stroke='%23FAF7F0' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='51' y='23' width='26' height='8' rx='4' fill='%23D95F43' stroke='%23FAF7F0' stroke-width='2.5'/%3E%3Cg fill='%23FAF7F0'%3E%3Cpath d='M48 42h9v5l4 5v12H44V52l4-5z'/%3E%3Cpath d='M71 45l14 4-3 15H68z'/%3E%3C/g%3E%3Cg fill='%23D95F43'%3E%3Crect x='47' y='52' width='11' height='6' rx='1.5'/%3E%3Cpath d='M72 52l9 2.5-1.5 5.5-9-2.5z'/%3E%3C/g%3E%3Crect x='22' y='58' width='84' height='10' rx='5' fill='%23FAF7F0'/%3E%3Cpath d='M29 68H99L92 98C91 102 88 104 84 104H44C40 104 37 102 36 98Z' fill='none' stroke='%23FAF7F0' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='29' y='68' width='70' height='4' fill='%23D95F43'/%3E%3Crect x='39' y='98' width='50' height='4' rx='2' fill='%23D95F43'/%3E%3Cpath d='M45 72v26M64 72v26M83 72v26M34 83h60' stroke='%23FAF7F0' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23A7BEA9'/%3E%3Cpath d='M36 62L48 34C50 29 54 27 59 27H69C74 27 78 29 80 34L92 62' fill='none' stroke='%23FAF7F0' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='51' y='23' width='26' height='8' rx='4' fill='%23D95F43' stroke='%23FAF7F0' stroke-width='2.5'/%3E%3Cg fill='%23FAF7F0'%3E%3Cpath d='M48 42h9v5l4 5v12H44V52l4-5z'/%3E%3Cpath d='M71 45l14 4-3 15H68z'/%3E%3C/g%3E%3Cg fill='%23D95F43'%3E%3Crect x='47' y='52' width='11' height='6' rx='1.5'/%3E%3Cpath d='M72 52l9 2.5-1.5 5.5-9-2.5z'/%3E%3C/g%3E%3Crect x='22' y='58' width='84' height='10' rx='5' fill='%23FAF7F0'/%3E%3Cpath d='M29 68H99L92 98C91 102 88 104 84 104H44C40 104 37 102 36 98Z' fill='none' stroke='%23FAF7F0' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='29' y='68' width='70' height='4' fill='%23D95F43'/%3E%3Crect x='39' y='98' width='50' height='4' rx='2' fill='%23D95F43'/%3E%3Cpath d='M45 72v26M64 72v26M83 72v26M34 83h60' stroke='%23FAF7F0' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            charcoal: {
+              900: '#1C1E21',
+              800: '#272A2E',
+              700: '#373B40',
+            },
+            warm: {
+              50: '#F8F7F4',
+              100: '#F0EDE6',
+              200: '#E2DDD3',
+              300: '#CFC8BA',
+              500: '#8A8174',
+              700: '#5C544B',
+            },
+            sage: {
+              50: '#EEF3F0',
+              100: '#DCE6DF',
+              200: '#C4D4C8',
+              300: '#A7BEA9',
+              600: '#4A6B56',
+              700: '#3A5544',
+            },
+            terracotta: {
+              500: '#D95F43',
+              600: '#C44E33',
+            },
+            amberwarm: {
+              50: '#FDF6EC',
+              100: '#F9E8CE',
+              500: '#C98A3A',
+              600: '#A86F26',
+            },
+            rust: {
+              50: '#FBEFED',
+              100: '#F4DAD6',
+              600: '#B24B42',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      background-color: #F8F7F4;
+      color: #272A2E;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC8BA;
+      border-radius: 9999px;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .inv-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+    .inv-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .inv-rating-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .inv-rating-btn {
+      min-height: 38px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-sage-100 selection:text-charcoal-900">
+
+  <!-- トップヘッダー -->
+  <header class="sticky top-0 z-30 bg-charcoal-900 text-warm-50 border-b border-charcoal-700 shadow-sm w-full">
+    <div class="max-w-[960px] mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- カスタム買い物カゴアプリアイコン -->
+        <div class="w-10 h-10 shrink-0 rounded-xl overflow-hidden shadow-sm ring-1 ring-white/15">
+          <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="Pocket Pantry 買い物カゴアイコン">
+            <rect width="128" height="128" rx="28" fill="#A7BEA9"/>
+            <path d="M36 62L48 34C50 29 54 27 59 27H69C74 27 78 29 80 34L92 62" fill="none" stroke="#FAF7F0" stroke-width="7" stroke-linecap="round"/>
+            <rect x="51" y="23" width="26" height="8" rx="4" fill="#D95F43" stroke="#FAF7F0" stroke-width="2.5"/>
+            <g fill="#FAF7F0">
+              <path d="M48 42h9v5l4 5v12H44V52l4-5z"/>
+              <path d="M71 45l14 4-3 15H68z"/>
+            </g>
+            <g fill="#D95F43">
+              <rect x="47" y="52" width="11" height="6" rx="1.5"/>
+              <path d="M72 52l9 2.5-1.5 5.5-9-2.5z"/>
+            </g>
+            <rect x="22" y="58" width="84" height="10" rx="5" fill="#FAF7F0"/>
+            <path d="M29 68H99L92 98C91 102 88 104 84 104H44C40 104 37 102 36 98Z" fill="none" stroke="#FAF7F0" stroke-width="6" stroke-linejoin="round"/>
+            <rect x="29" y="68" width="70" height="4" fill="#D95F43"/>
+            <rect x="39" y="98" width="50" height="4" rx="2" fill="#D95F43"/>
+            <path d="M45 72v26M64 72v26M83 72v26M34 83h60" stroke="#FAF7F0" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Pocket Pantry<span class="hidden sm:inline font-medium text-warm-300 text-xs ml-1">（ポケットパントリー）</span></h1>
+          <p class="text-[10px] sm:text-[11px] text-warm-300 truncate">〜迷わない買い物生活〜</p>
+        </div>
+      </div>
+
+      <!-- PC用ナビゲーション -->
+      <nav class="hidden md:flex items-center gap-1 bg-charcoal-800 p-1 rounded-xl border border-charcoal-700 shrink-0">
+        <button type="button" onclick="switchTab('inventory')" id="nav-pc-inventory" class="nav-pc-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>📦 在庫管理</span>
+        </button>
+        <button type="button" onclick="switchTab('recipes')" id="nav-pc-recipes" class="nav-pc-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>🍳 レシピ</span>
+        </button>
+        <button type="button" onclick="switchTab('shopping')" id="nav-pc-shopping" class="nav-pc-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 relative">
+          <span>🛒 買い物リスト</span>
+          <span id="badge-pc-shopping" class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-terracotta-500 text-white leading-none">0</span>
+        </button>
+        <button type="button" onclick="switchTab('settings')" id="nav-pc-settings" class="nav-pc-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>⚙️ 設定・バックアップ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-[960px] w-full mx-auto px-4 pt-4 pb-28 md:pb-12 overflow-x-hidden">
+
+    <!-- ==================== 在庫管理タブ ==================== -->
+    <section id="tab-inventory" class="tab-panel animate-fade-in">
+      <!-- サマリーカード -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-5">
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-warm-200 shadow-sm min-w-0">
+          <div class="text-[11px] sm:text-xs text-warm-500 font-medium mb-1 truncate">登録アイテム</div>
+          <div class="flex items-baseline gap-1">
+            <span id="stat-total" class="text-xl sm:text-2xl font-bold text-charcoal-900">0</span>
+            <span class="text-[11px] text-warm-500">品</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-warm-200 shadow-sm min-w-0">
+          <div class="text-[11px] sm:text-xs text-warm-500 font-medium mb-1 truncate">★ 定番品</div>
+          <div class="flex items-baseline gap-1">
+            <span id="stat-staples" class="text-xl sm:text-2xl font-bold text-amberwarm-600">0</span>
+            <span class="text-[11px] text-warm-500">品</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-warm-200 shadow-sm min-w-0">
+          <div class="text-[11px] sm:text-xs text-warm-500 font-medium mb-1 truncate">自動補充中</div>
+          <div class="flex items-baseline gap-1">
+            <span id="stat-low-staples" class="text-xl sm:text-2xl font-bold text-rust-600">0</span>
+            <span class="text-[11px] text-warm-500">品</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ツールバー（検索・並び順・追加） -->
+      <div class="flex flex-wrap gap-2.5 mb-4 items-center">
+        <div class="relative flex-1 min-w-[200px]">
+          <svg class="w-4 h-4 text-warm-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="inventory-search" oninput="renderInventory()" placeholder="調味料や食材を検索..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600 transition-all">
+        </div>
+        <div class="flex flex-wrap gap-2 items-center w-full sm:w-auto">
+          <button type="button" onclick="openItemModal()" class="shrink-0 whitespace-nowrap px-4 py-2.5 bg-charcoal-900 hover:bg-charcoal-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+            在庫を追加
+          </button>
+          <select id="inventory-sort" onchange="setInventorySort(this.value)" aria-label="並び順" class="flex-1 sm:flex-none min-w-[150px] px-3.5 py-2.5 bg-white border border-warm-200 rounded-xl text-xs sm:text-sm font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600 transition-all cursor-pointer">
+            <option value="name">あいうえお順</option>
+            <option value="updated">更新順（新しい順）</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 区分タブ（調味料 / 食材 / 冷凍食品 / その下にすべて）＆ サブフィルタ -->
+      <div class="flex flex-wrap items-start justify-between gap-2.5 mb-3">
+        <div class="flex flex-col gap-1 bg-warm-100 p-1 rounded-xl border border-warm-200/80 w-full sm:w-auto" role="tablist" aria-label="在庫の区分">
+          <div class="grid grid-cols-3 gap-1">
+            <button type="button" onclick="setInventoryFilter('調味料')" data-filter="調味料" class="inv-seg-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">
+              🧂 調味料
+            </button>
+            <button type="button" onclick="setInventoryFilter('食材')" data-filter="食材" class="inv-seg-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">
+              🥬 食材
+            </button>
+            <button type="button" onclick="setInventoryFilter('冷凍食品')" data-filter="冷凍食品" class="inv-seg-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">
+              ❄️ 冷凍食品
+            </button>
+          </div>
+          <button type="button" onclick="setInventoryFilter('すべて')" data-filter="すべて" class="inv-seg-btn whitespace-nowrap w-full px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">
+            すべて
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleInventoryQuickFilter('staple')" id="qf-staple" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border">
+            ★定番のみ
+          </button>
+          <button type="button" onclick="toggleInventoryQuickFilter('low')" id="qf-low" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border">
+            ⚠️ 少なめ (1〜2)
+          </button>
+        </div>
+      </div>
+
+      <!-- 5段階評価ガイド -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-warm-500 bg-warm-100/80 px-3.5 py-2 rounded-xl mb-4 border border-warm-200/70">
+        <span>タップで残量（1〜5）をすぐに更新できます</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="flex items-center gap-1 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-rust-600"></span>1:切れそう</span>
+          <span class="flex items-center gap-1 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-amberwarm-500"></span>2:少なめ</span>
+          <span class="flex items-center gap-1 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-sage-600"></span>3〜5:十分</span>
+        </div>
+      </div>
+
+      <!-- 在庫リスト -->
+      <div id="inventory-list" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== レシピ管理タブ ==================== -->
+    <section id="tab-recipes" class="tab-panel hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-lg font-bold text-charcoal-900">レシピ＆不足チェック</h2>
+          <p class="text-xs text-warm-500 mt-0.5">「作る予定」にチェックしたレシピの不足分が、買い物リストに自動で反映されます。</p>
+        </div>
+        <button type="button" onclick="openRecipeModal()" class="shrink-0 px-4 py-2.5 bg-charcoal-900 hover:bg-charcoal-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+          </svg>
+          レシピを登録
+        </button>
+      </div>
+
+      <!-- 作る予定サマリーバー -->
+      <div id="planned-summary" class="hidden bg-charcoal-900 text-warm-50 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-sage-600 flex items-center justify-center text-lg shrink-0">🍽️</span>
+          <div>
+            <div class="text-sm font-bold"><span id="planned-count">0</span>品のレシピを「作る予定」に設定中</div>
+            <div class="text-xs text-warm-300">不足している食材は買い物リストに自動統合されています</div>
+          </div>
+        </div>
+        <button type="button" onclick="switchTab('shopping')" class="px-4 py-2 bg-warm-50 text-charcoal-900 text-xs font-bold rounded-xl hover:bg-warm-200 transition-all shrink-0">
+          買い物リストを見る →
+        </button>
+      </div>
+
+      <!-- レシピカード一覧 -->
+      <div id="recipes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 買い物リストタブ ==================== -->
+    <section id="tab-shopping" class="tab-panel hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-charcoal-900">買い物リスト（自動集計）</h2>
+          <p class="text-xs text-warm-500 mt-0.5">定番品の補充・レシピの不足分・手動メモを自動でひとつにまとめています。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyShoppingList()" class="px-3.5 py-2 bg-white hover:bg-warm-100 text-charcoal-900 border border-warm-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all active:scale-95">
+            <svg class="w-4 h-4 text-warm-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            リストをテキストコピー
+          </button>
+          <button type="button" onclick="applyCheckedToInventory()" id="btn-apply-checked" class="px-3.5 py-2 bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 shadow-sm transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            購入済みを在庫に反映
+          </button>
+        </div>
+      </div>
+
+      <!-- 手動追加フォーム -->
+      <form onsubmit="addManualShoppingItem(event)" class="flex gap-2 mb-5">
+        <input type="text" id="manual-shopping-input" placeholder="日用品や思いついた買い足し品を追加（例：キッチンペーパー）" class="flex-1 min-w-0 px-4 py-2.5 bg-white border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600">
+        <button type="submit" class="shrink-0 px-4 py-2.5 bg-charcoal-900 hover:bg-charcoal-800 text-white text-sm font-semibold rounded-xl transition-all active:scale-95">
+          追加
+        </button>
+      </form>
+
+      <!-- 買い物リスト本体 -->
+      <div id="shopping-list-container" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 設定＆バックアップタブ ==================== -->
+    <section id="tab-settings" class="tab-panel hidden animate-fade-in">
+      <h2 class="text-lg font-bold text-charcoal-900 mb-4">設定・バックアップ</h2>
+
+      <div class="space-y-4 max-w-2xl">
+        <!-- 定番品の補充基準 -->
+        <div class="bg-white rounded-2xl p-5 border border-warm-200 shadow-sm">
+          <h3 class="text-sm font-bold text-charcoal-900 mb-1">定番品の自動補充アラート基準</h3>
+          <p class="text-xs text-warm-500 mb-4">「★定番」マークが付いたアイテムの残量が、設定値以下になると自動で買い物リストに追加されます。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="setStapleThreshold(1)" id="threshold-btn-1" class="p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="text-sm font-bold">残量 1 以下</div>
+              <div class="text-xs opacity-75 mt-0.5">もうすぐ切れそうになったら追加</div>
+            </button>
+            <button type="button" onclick="setStapleThreshold(2)" id="threshold-btn-2" class="p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="text-sm font-bold">残量 2 以下（おすすめ）</div>
+              <div class="text-xs opacity-75 mt-0.5">少なめになったら早めに追加</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- バックアップ・移行 -->
+        <div class="bg-white rounded-2xl p-5 border border-warm-200 shadow-sm">
+          <h3 class="text-sm font-bold text-charcoal-900 mb-1">データのバックアップ・移行（JSON）</h3>
+          <p class="text-xs text-warm-500 mb-4">データはこのブラウザに自動保存されています。スマホとPC間での移行や万が一のバックアップにご利用ください。</p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="exportData()" class="px-4 py-2.5 bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-2 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              JSONファイルで書き出し
+            </button>
+            <label class="px-4 py-2.5 bg-warm-100 hover:bg-warm-200 text-charcoal-900 text-xs font-semibold rounded-xl flex items-center gap-2 cursor-pointer transition-all border border-warm-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              JSONファイルから読み込み
+              <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <!-- 初期化 -->
+        <div class="bg-white rounded-2xl p-5 border border-warm-200 shadow-sm">
+          <h3 class="text-sm font-bold text-charcoal-900 mb-1">サンプルデータに戻す</h3>
+          <p class="text-xs text-warm-500 mb-4">すべてのデータを初期状態のサンプル（調味料・食材・冷凍食品・4つのレシピ）にリセットします。</p>
+          <button type="button" onclick="openResetConfirm()" class="px-4 py-2 bg-rust-50 hover:bg-rust-100 text-rust-600 border border-rust-100 text-xs font-semibold rounded-xl transition-all">
+            初期データにリセット
+          </button>
+        </div>
+
+        <!-- 免責事項 -->
+        <div class="bg-warm-100/80 rounded-2xl p-5 border border-warm-200">
+          <h3 class="text-sm font-bold text-charcoal-900 mb-2 flex items-center gap-1.5">
+            <span aria-hidden="true">ℹ️</span>
+            免責事項
+          </h3>
+          <ul class="text-xs text-warm-700 leading-relaxed space-y-2 list-disc pl-4">
+            <li>本アプリは個人のキッチン在庫・買い物管理を補助する目的で提供されており、登録内容の正確性・完全性を保証するものではありません。</li>
+            <li>すべてのデータ（在庫・レシピ・買い物リスト・写真）はお使いの端末のブラウザ（<code class="px-1 py-0.5 bg-white/80 rounded border border-warm-200 text-[11px]">localStorage</code>）に保存されます。ブラウザのキャッシュ削除・シークレットモードの利用・端末の変更などによりデータが消える場合がありますので、定期的なJSONバックアップをおすすめします。</li>
+            <li>写真データは容量節約のため自動で圧縮されますが、大量に保存するとブラウザの保存容量上限に達する場合があります。</li>
+            <li>「Geminiで調べる」機能から開く外部サービス（Gemini）の回答内容（分量・アレルギー情報・加熱時間など）は、必ずご自身の責任でご確認のうえ調理してください。</li>
+            <li>本アプリの利用により生じたいかなる損害・トラブルについても、制作者は一切の責任を負いかねます。</li>
+          </ul>
+          <p class="text-[11px] text-warm-500 mt-3 pt-3 border-t border-warm-200/80 text-center">
+            Pocket Pantry（ポケットパントリー） 〜迷わない買い物生活〜
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- モバイル用ボトムナビゲーション -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-warm-200 safe-bottom shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <div class="grid grid-cols-4 h-16">
+      <button type="button" onclick="switchTab('inventory')" id="nav-mob-inventory" class="nav-mob-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <span class="text-lg leading-none">📦</span>
+        <span>在庫管理</span>
+      </button>
+      <button type="button" onclick="switchTab('recipes')" id="nav-mob-recipes" class="nav-mob-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <span class="text-lg leading-none">🍳</span>
+        <span>レシピ</span>
+      </button>
+      <button type="button" onclick="switchTab('shopping')" id="nav-mob-shopping" class="nav-mob-btn relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <span class="text-lg leading-none">🛒</span>
+        <span>買い物</span>
+        <span id="badge-mob-shopping" class="hidden absolute top-1.5 right-[22%] min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-terracotta-500 text-white flex items-center justify-center leading-none">0</span>
+      </button>
+      <button type="button" onclick="switchTab('settings')" id="nav-mob-settings" class="nav-mob-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <span class="text-lg leading-none">⚙️</span>
+        <span>設定</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 在庫アイテム追加・編集モーダル -->
+  <div id="item-modal" onclick="closeItemModal()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl animate-fade-in">
+      <div class="px-5 py-4 border-b border-warm-200 flex items-center justify-between bg-warm-50 sticky top-0 z-10">
+        <h3 id="item-modal-title" class="text-base font-bold text-charcoal-900">在庫を追加</h3>
+        <button type="button" onclick="closeItemModal()" class="p-1.5 text-warm-500 hover:text-charcoal-900 rounded-lg" aria-label="閉じる">✕</button>
+      </div>
+      <form onsubmit="saveItem(event)" class="p-5 space-y-4">
+        <input type="hidden" id="item-id">
+        <div>
+          <label for="item-name" class="block text-xs font-semibold text-warm-700 mb-1.5">名前</label>
+          <input type="text" id="item-name" required placeholder="例：醤油、オリーブオイル、玉ねぎ" class="w-full px-3.5 py-2.5 bg-warm-50 border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="item-category" class="block text-xs font-semibold text-warm-700 mb-1.5">カテゴリ</label>
+            <select id="item-category" class="w-full px-3.5 py-2.5 bg-warm-50 border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600">
+              <option value="調味料">🧂 調味料</option>
+              <option value="食材">🥬 食材</option>
+              <option value="冷凍食品">❄️ 冷凍食品</option>
+            </select>
+          </div>
+          <div>
+            <label for="item-level" class="block text-xs font-semibold text-warm-700 mb-1.5">残量 (1〜5)</label>
+            <select id="item-level" class="w-full px-3.5 py-2.5 bg-warm-50 border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600">
+              <option value="5">5：たっぷり</option>
+              <option value="4">4：十分</option>
+              <option value="3">3：半分</option>
+              <option value="2">2：少なめ</option>
+              <option value="1">1：もうすぐ切れそう</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center gap-2.5 p-3 bg-amberwarm-50/70 border border-amberwarm-100 rounded-xl cursor-pointer">
+          <input type="checkbox" id="item-staple" class="w-4 h-4 accent-amberwarm-500 rounded">
+          <div>
+            <div class="text-sm font-semibold text-charcoal-900">★ 定番（よく使う）にする</div>
+            <div class="text-[11px] text-warm-500">残量が基準以下になると自動で買い物リストに表示</div>
+          </div>
+        </label>
+        <!-- 写真添付 -->
+        <div>
+          <label class="block text-xs font-semibold text-warm-700 mb-1.5">写真（任意）</label>
+          <div class="flex items-center gap-3 p-3 bg-warm-50 border border-warm-200 rounded-xl">
+            <div id="item-photo-preview-wrap" class="w-16 h-16 shrink-0 rounded-xl bg-warm-100 border border-warm-200 overflow-hidden flex items-center justify-center text-2xl">
+              <img id="item-photo-preview" src="" alt="プレビュー" class="hidden w-full h-full object-cover">
+              <span id="item-photo-placeholder">📷</span>
+            </div>
+            <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap gap-2 items-center">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-warm-100 border border-warm-200 text-charcoal-900 text-xs font-semibold rounded-lg transition-all active:scale-95">
+                  <svg class="w-3.5 h-3.5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  写真を選ぶ／撮影
+                  <input type="file" id="item-photo-input" accept="image/*" onchange="handleItemPhotoSelect(event)" class="hidden">
+                </label>
+                <button type="button" id="item-photo-clear-btn" onclick="clearItemPhoto()" class="hidden px-2.5 py-1.5 text-rust-600 hover:bg-rust-50 border border-rust-100 rounded-lg text-xs font-semibold transition-all">
+                  写真を削除
+                </button>
+              </div>
+              <p class="text-[10px] text-warm-500">自動で軽量サイズ（最大400px）に圧縮して保存します</p>
+            </div>
+          </div>
+          <input type="hidden" id="item-photo-data" value="">
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="item-delete-btn" onclick="deleteCurrentItem()" class="hidden px-3.5 py-2 text-rust-600 hover:bg-rust-50 rounded-xl text-xs font-semibold transition-all">削除</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeItemModal()" class="px-4 py-2 text-warm-700 bg-warm-100 hover:bg-warm-200 rounded-xl text-xs font-semibold transition-all">キャンセル</button>
+            <button type="submit" class="px-5 py-2 bg-charcoal-900 hover:bg-charcoal-800 text-white rounded-xl text-xs font-semibold transition-all">保存する</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- レシピ追加・編集モーダル -->
+  <div id="recipe-modal" onclick="closeRecipeModal()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl animate-fade-in">
+      <div class="px-5 py-4 border-b border-warm-200 flex items-center justify-between bg-warm-50 sticky top-0 z-10">
+        <h3 id="recipe-modal-title" class="text-base font-bold text-charcoal-900">レシピを登録</h3>
+        <button type="button" onclick="closeRecipeModal()" class="p-1.5 text-warm-500 hover:text-charcoal-900 rounded-lg" aria-label="閉じる">✕</button>
+      </div>
+      <form onsubmit="saveRecipe(event)" class="p-5 space-y-4">
+        <input type="hidden" id="recipe-id">
+        <div>
+          <label for="recipe-name" class="block text-xs font-semibold text-warm-700 mb-1.5">料理名</label>
+          <div class="flex gap-2 items-center">
+            <input type="text" id="recipe-name" required placeholder="例：肉じゃが、野菜炒め" class="flex-1 min-w-0 px-3.5 py-2.5 bg-warm-50 border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600">
+            <button type="button" onclick="searchRecipeWithGeminiFromModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold rounded-xl flex items-center gap-1 transition-all active:scale-95" title="この料理名でGeminiに質問する">
+              <svg class="w-3.5 h-3.5 text-terracotta-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+              </svg>
+              Geminiで調べる
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="recipe-ingredients" class="block text-xs font-semibold text-warm-700 mb-1.5">必要な食材・調味料（改行またはカンマ区切り）</label>
+          <textarea id="recipe-ingredients" required rows="5" placeholder="玉ねぎ&#10;醤油&#10;みりん&#10;砂糖" class="w-full px-3.5 py-2.5 bg-warm-50 border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600"></textarea>
+        </div>
+        <div>
+          <label for="recipe-memo" class="block text-xs font-semibold text-warm-700 mb-1.5">メモ（任意）</label>
+          <input type="text" id="recipe-memo" placeholder="例：弱火でじっくり煮込む" class="w-full px-3.5 py-2.5 bg-warm-50 border border-warm-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600">
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="recipe-delete-btn" onclick="deleteCurrentRecipe()" class="hidden px-3.5 py-2 text-rust-600 hover:bg-rust-50 rounded-xl text-xs font-semibold transition-all">削除</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeRecipeModal()" class="px-4 py-2 text-warm-700 bg-warm-100 hover:bg-warm-200 rounded-xl text-xs font-semibold transition-all">キャンセル</button>
+            <button type="submit" class="px-5 py-2 bg-charcoal-900 hover:bg-charcoal-800 text-white rounded-xl text-xs font-semibold transition-all">保存する</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div id="reset-modal" onclick="closeResetConfirm()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl p-5 animate-fade-in">
+      <h3 class="text-base font-bold text-charcoal-900 mb-2">初期データに戻しますか？</h3>
+      <p class="text-xs text-warm-500 leading-relaxed mb-5">現在保存されている在庫・レシピ・買い物リストがすべて初期サンプルに置き換わります。</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetConfirm()" class="px-4 py-2 bg-warm-100 hover:bg-warm-200 text-warm-700 text-xs font-semibold rounded-xl">キャンセル</button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 bg-rust-600 hover:opacity-90 text-white text-xs font-semibold rounded-xl">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 写真拡大ライトボックスモーダル -->
+  <div id="photo-lightbox-modal" onclick="closePhotoLightbox()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal-900/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="relative bg-white rounded-2xl p-3 max-w-sm w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-warm-100">
+        <h3 id="photo-lightbox-title" class="text-sm font-bold text-charcoal-900 truncate">写真</h3>
+        <button type="button" onclick="closePhotoLightbox()" class="p-1.5 text-warm-500 hover:text-charcoal-900 rounded-lg leading-none" aria-label="閉じる">✕</button>
+      </div>
+      <div class="w-full rounded-xl overflow-hidden bg-warm-100 flex items-center justify-center">
+        <img id="photo-lightbox-img" src="" alt="" class="max-h-[70vh] w-full object-contain">
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 transition-all duration-300 bg-charcoal-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 max-w-[90vw] text-center">
+    <span id="toast-message">保存しました</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 初期データ＆定数
+    // =========================================================================
+    const STORAGE_KEY = 'pocket_pantry_app_v1';
+
+    const LEVEL_LABELS = {
+      1: '切れそう',
+      2: '少なめ',
+      3: '半分',
+      4: '十分',
+      5: 'たっぷり'
+    };
+
+    const CATEGORY_ORDER = ['調味料', '食材', '冷凍食品'];
+
+    function getDefaultData() {
+      const now = Date.now();
+      return {
+        settings: {
+          stapleThreshold: 2,
+          inventoryFilter: 'すべて',
+          inventorySort: 'name',
+          quickFilter: null
+        },
+        inventory: [
+          // 調味料
+          { id: 'i1', name: '醤油', category: '調味料', level: 4, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 10 },
+          { id: 'i2', name: 'みりん', category: '調味料', level: 2, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 20 },
+          { id: 'i3', name: '砂糖', category: '調味料', level: 4, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 30 },
+          { id: 'i4', name: '塩', category: '調味料', level: 5, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 40 },
+          { id: 'i5', name: 'オリーブオイル', category: '調味料', level: 2, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 50 },
+          // 食材
+          { id: 'i6', name: '玉ねぎ', category: '食材', level: 4, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 60 },
+          { id: 'i7', name: '卵', category: '食材', level: 2, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 70 },
+          { id: 'i8', name: '牛乳', category: '食材', level: 3, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 80 },
+          // 冷凍食品
+          { id: 'i9', name: '冷凍ブロッコリー', category: '冷凍食品', level: 4, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 90 },
+          { id: 'i10', name: '冷凍うどん', category: '冷凍食品', level: 2, isStaple: true, photo: '', updatedAt: now - 1000 * 60 * 100 },
+          { id: 'i11', name: '冷凍ごはん', category: '冷凍食品', level: 3, isStaple: false, photo: '', updatedAt: now - 1000 * 60 * 110 }
+        ],
+        recipes: [
+          {
+            id: 'r1',
+            name: '肉じゃが',
+            ingredients: ['玉ねぎ', 'じゃがいも', '豚肉', '醤油', 'みりん', '砂糖'],
+            memo: '落とし蓋をして中弱火でコトコト煮込むと◎',
+            planned: true
+          },
+          {
+            id: 'r2',
+            name: '野菜炒め',
+            ingredients: ['キャベツ', '玉ねぎ', '豚肉', '塩', '醤油'],
+            memo: '強火で手早く炒めてシャキシャキ食感に',
+            planned: false
+          },
+          {
+            id: 'r3',
+            name: 'ペペロンチーノ',
+            ingredients: ['パスタ', 'オリーブオイル', 'にんにく', '塩'],
+            memo: '茹で汁を少し加えて乳化させるのがコツ',
+            planned: false
+          },
+          {
+            id: 'r4',
+            name: 'レンジで簡単うどん',
+            ingredients: ['冷凍うどん', '卵', '醤油', '冷凍ブロッコリー'],
+            memo: '忙しい日のスピードごはんに',
+            planned: false
+          }
+        ],
+        shoppingManual: [
+          { id: 'm1', name: 'キッチンペーパー' }
+        ],
+        shoppingExtraRecipeItems: [],
+        shoppingChecked: {}
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'inventory';
+
+    function normalizeCategory(cat) {
+      if (cat === '調味料') return '調味料';
+      if (cat === '冷凍食品') return '冷凍食品';
+      return '食材';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kura_kitchen_app_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.inventory) && Array.isArray(parsed.recipes)) {
+            const settings = parsed.settings || {};
+            const now = Date.now();
+            return {
+              settings: {
+                stapleThreshold: settings.stapleThreshold === 1 ? 1 : 2,
+                inventoryFilter: ['すべて', '調味料', '食材', '冷凍食品'].includes(settings.inventoryFilter) ? settings.inventoryFilter : 'すべて',
+                inventorySort: ['name', 'updated'].includes(settings.inventorySort) ? settings.inventorySort : 'name',
+                quickFilter: ['staple', 'low'].includes(settings.quickFilter) ? settings.quickFilter : null
+              },
+              inventory: parsed.inventory.map((item, idx) => ({
+                ...item,
+                category: normalizeCategory(item.category),
+                photo: item.photo || '',
+                updatedAt: typeof item.updatedAt === 'number' ? item.updatedAt : (now - idx * 1000)
+              })),
+              recipes: parsed.recipes,
+              shoppingManual: Array.isArray(parsed.shoppingManual) ? parsed.shoppingManual : [],
+              shoppingExtraRecipeItems: Array.isArray(parsed.shoppingExtraRecipeItems) ? parsed.shoppingExtraRecipeItems : [],
+              shoppingChecked: parsed.shoppingChecked || {}
+            };
+          }
+        }
+      } catch (e) {
+        console.error('読み込みエラー:', e);
+      }
+      return getDefaultData();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        console.error('保存エラー:', e);
+        showToast('保存容量がいっぱいです。不要な写真を削除してください');
+        return false;
+      }
+    }
+
+    function formatUpdatedAt(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const isToday = d.getFullYear() === now.getFullYear() &&
+                      d.getMonth() === now.getMonth() &&
+                      d.getDate() === now.getDate();
+      if (isToday) {
+        return `今日 ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function generateId(prefix) {
+      return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // タブ切り替え
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const activePanel = document.getElementById('tab-' + tab);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      // PCナビ
+      document.querySelectorAll('.nav-pc-btn').forEach(btn => {
+        btn.classList.remove('bg-warm-50', 'text-charcoal-900', 'shadow-sm');
+        btn.classList.add('text-warm-300', 'hover:text-white');
+      });
+      const pcActive = document.getElementById('nav-pc-' + tab);
+      if (pcActive) {
+        pcActive.classList.add('bg-warm-50', 'text-charcoal-900', 'shadow-sm');
+        pcActive.classList.remove('text-warm-300', 'hover:text-white');
+      }
+
+      // モバイルナビ
+      document.querySelectorAll('.nav-mob-btn').forEach(btn => {
+        btn.classList.remove('text-charcoal-900', 'font-bold');
+        btn.classList.add('text-warm-500');
+      });
+      const mobActive = document.getElementById('nav-mob-' + tab);
+      if (mobActive) {
+        mobActive.classList.add('text-charcoal-900', 'font-bold');
+        mobActive.classList.remove('text-warm-500');
+      }
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 在庫管理
+    // =========================================================================
+    function findInventoryByName(name) {
+      const normalized = String(name || '').trim().toLowerCase();
+      return state.inventory.find(item => item.name.trim().toLowerCase() === normalized);
+    }
+
+    function setInventoryFilter(filter) {
+      state.settings.inventoryFilter = filter;
+      saveState();
+      renderInventory();
+    }
+
+    function setInventorySort(sortMode) {
+      state.settings.inventorySort = sortMode;
+      saveState();
+      renderInventory();
+    }
+
+    function toggleInventoryQuickFilter(type) {
+      state.settings.quickFilter = state.settings.quickFilter === type ? null : type;
+      saveState();
+      renderInventory();
+    }
+
+    function sortInventoryItems(items) {
+      const mode = state.settings.inventorySort;
+      return items.slice().sort((a, b) => {
+        if (mode === 'updated') {
+          const diff = (b.updatedAt || 0) - (a.updatedAt || 0);
+          if (diff !== 0) return diff;
+          return a.name.localeCompare(b.name, 'ja');
+        }
+        return a.name.localeCompare(b.name, 'ja');
+      });
+    }
+
+    function setItemLevel(id, level) {
+      const item = state.inventory.find(i => i.id === id);
+      if (!item) return;
+      item.level = level;
+      item.updatedAt = Date.now();
+      saveState();
+      renderAll();
+      if (item.isStaple && level <= state.settings.stapleThreshold) {
+        showToast(`「${item.name}」を買い物リストに自動追加しました`);
+      } else {
+        showToast(`「${item.name}」の残量を ${level} に更新しました`);
+      }
+    }
+
+    function toggleStaple(id) {
+      const item = state.inventory.find(i => i.id === id);
+      if (!item) return;
+      item.isStaple = !item.isStaple;
+      item.updatedAt = Date.now();
+      saveState();
+      renderAll();
+      showToast(item.isStaple ? `「${item.name}」を★定番に設定しました` : `「${item.name}」の★定番を解除しました`);
+    }
+
+    function renderItemCard(item, threshold) {
+      const isLowStaple = item.isStaple && item.level <= threshold;
+      const levelColor = item.level === 1 ? 'text-rust-600' : item.level === 2 ? 'text-amberwarm-600' : 'text-sage-700';
+      const categoryBadgeClass = item.category === '冷凍食品'
+        ? 'bg-slate-100 text-slate-600 border border-slate-200'
+        : 'bg-warm-100 text-warm-700';
+      const catIcon = item.category === '調味料' ? '🧂' : item.category === '冷凍食品' ? '❄️' : '🥬';
+      const thumbBgClass = item.category === '冷凍食品'
+        ? 'bg-slate-100 border-slate-200'
+        : 'bg-warm-100 border-warm-200';
+
+      const thumbnailHtml = item.photo
+        ? `<button type="button" onclick="openPhotoLightbox('${escapeAttr(item.id)}')" class="w-14 h-14 shrink-0 rounded-xl overflow-hidden border border-warm-200 shadow-sm hover:opacity-90 active:scale-95 transition-all" title="写真を拡大表示">
+             <img src="${escapeAttr(item.photo)}" alt="${escapeAttr(item.name)}" class="w-14 h-14 object-cover">
+           </button>`
+        : `<div class="w-14 h-14 shrink-0 rounded-xl border ${thumbBgClass} flex items-center justify-center text-2xl select-none" aria-hidden="true">${catIcon}</div>`;
+
+      const buttons = [1, 2, 3, 4, 5].map(num => {
+        const active = num <= item.level;
+        let bgClass = 'bg-warm-100 text-warm-500 border-warm-200 hover:bg-warm-200';
+        if (active) {
+          if (item.level === 1) bgClass = 'bg-rust-600 text-white border-rust-600';
+          else if (item.level === 2) bgClass = 'bg-amberwarm-500 text-white border-amberwarm-500';
+          else bgClass = 'bg-sage-600 text-white border-sage-600';
+        }
+        return `<button type="button" onclick="setItemLevel('${escapeAttr(item.id)}', ${num})" class="inv-rating-btn rounded-lg border text-xs font-bold transition-all active:scale-95 ${bgClass}" title="残量 ${num}：${LEVEL_LABELS[num]}">${num}</button>`;
+      }).join('');
+
+      return `
+        <div class="inv-card bg-white rounded-2xl p-4 border ${isLowStaple ? 'border-amberwarm-500/60 ring-1 ring-amberwarm-100' : 'border-warm-200'} shadow-sm transition-all">
+          <div class="inv-card-top">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              ${thumbnailHtml}
+              <div class="min-w-0 flex-1 break-words">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="text-sm sm:text-base font-bold text-charcoal-900 break-words">${escapeHtml(item.name)}</h3>
+                  <span class="px-2 py-0.5 text-[10px] font-medium rounded-full ${categoryBadgeClass} whitespace-nowrap">${catIcon} ${escapeHtml(item.category)}</span>
+                  ${isLowStaple ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amberwarm-100 text-amberwarm-600 whitespace-nowrap">自動補充中</span>' : ''}
+                </div>
+                <div class="text-[11px] text-warm-500 mt-1">更新：${formatUpdatedAt(item.updatedAt)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleStaple('${escapeAttr(item.id)}')" class="whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-semibold transition-all ${item.isStaple ? 'bg-amberwarm-100 text-amberwarm-600' : 'bg-warm-100 text-warm-500 hover:text-charcoal-900'}" title="定番（よく使う）切替">
+                ${item.isStaple ? '★ 定番' : '☆'}
+              </button>
+              <button type="button" onclick="openItemModal('${escapeAttr(item.id)}')" class="p-1.5 text-warm-500 hover:text-charcoal-900 hover:bg-warm-100 rounded-lg transition-all" title="編集">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-warm-100">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-warm-500">残量（5段階）</span>
+              <span class="text-xs font-semibold ${levelColor}">${LEVEL_LABELS[item.level] || ''}</span>
+            </div>
+            <div class="inv-rating-grid">
+              ${buttons}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderInventory() {
+      const searchEl = document.getElementById('inventory-search');
+      const search = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const threshold = state.settings.stapleThreshold;
+      const filter = state.settings.inventoryFilter;
+      const quickFilter = state.settings.quickFilter;
+
+      // サマリー更新
+      document.getElementById('stat-total').textContent = state.inventory.length;
+      document.getElementById('stat-staples').textContent = state.inventory.filter(i => i.isStaple).length;
+      document.getElementById('stat-low-staples').textContent = state.inventory.filter(i => i.isStaple && i.level <= threshold).length;
+
+      // 並び順セレクト同期
+      const sortEl = document.getElementById('inventory-sort');
+      if (sortEl) sortEl.value = state.settings.inventorySort;
+
+      // セグメントボタンの見た目
+      document.querySelectorAll('.inv-seg-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === filter;
+        const widthCls = btn.dataset.filter === 'すべて' ? 'w-full' : '';
+        btn.className = isActive
+          ? `inv-seg-btn whitespace-nowrap ${widthCls} px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-charcoal-900 text-white shadow-sm`
+          : `inv-seg-btn whitespace-nowrap ${widthCls} px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-warm-700 hover:text-charcoal-900`;
+      });
+
+      // サブフィルタボタン
+      const qfStaple = document.getElementById('qf-staple');
+      const qfLow = document.getElementById('qf-low');
+      if (qfStaple) {
+        qfStaple.className = quickFilter === 'staple'
+          ? 'whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border bg-amberwarm-100 text-amberwarm-600 border-amberwarm-500/40'
+          : 'whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border bg-white text-warm-700 border-warm-200 hover:bg-warm-100';
+      }
+      if (qfLow) {
+        qfLow.className = quickFilter === 'low'
+          ? 'whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border bg-rust-50 text-rust-600 border-rust-600/30'
+          : 'whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border bg-white text-warm-700 border-warm-200 hover:bg-warm-100';
+      }
+
+      // フィルタリング
+      const filtered = state.inventory.filter(item => {
+        if (filter !== 'すべて' && item.category !== filter) return false;
+        if (quickFilter === 'staple' && !item.isStaple) return false;
+        if (quickFilter === 'low' && item.level > 2) return false;
+        if (search && !item.name.toLowerCase().includes(search) && !item.category.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('inventory-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-warm-200 border-dashed">
+            <div class="text-3xl mb-2">📦</div>
+            <div class="text-sm font-semibold text-charcoal-900">該当する在庫アイテムがありません</div>
+            <div class="text-xs text-warm-500 mt-1">検索条件を変更するか、「在庫を追加」から登録してください。</div>
+          </div>`;
+        return;
+      }
+
+      if (filter === 'すべて') {
+        const groupsHtml = CATEGORY_ORDER.map(cat => {
+          const items = sortInventoryItems(filtered.filter(i => i.category === cat));
+          if (items.length === 0) return '';
+          const icon = cat === '調味料' ? '🧂' : cat === '冷凍食品' ? '❄️' : '🥬';
+          const badgeCls = cat === '冷凍食品'
+            ? 'bg-slate-200/80 text-slate-700'
+            : 'bg-sage-100 text-sage-700';
+          return `
+            <div class="space-y-3">
+              <div class="flex items-center gap-2 pb-1 border-b border-warm-200">
+                <h2 class="text-sm font-bold text-charcoal-900">${icon} ${cat}</h2>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded-full ${badgeCls}">${items.length}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${items.map(item => renderItemCard(item, threshold)).join('')}
+              </div>
+            </div>`;
+        }).join('');
+        listEl.innerHTML = groupsHtml;
+      } else {
+        const sorted = sortInventoryItems(filtered);
+        listEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${sorted.map(item => renderItemCard(item, threshold)).join('')}
+          </div>`;
+      }
+    }
+
+    // =========================================================================
+    // 写真プレビュー・圧縮・拡大表示
+    // =========================================================================
+    function updateItemPhotoPreview(dataUrl) {
+      const img = document.getElementById('item-photo-preview');
+      const placeholder = document.getElementById('item-photo-placeholder');
+      const clearBtn = document.getElementById('item-photo-clear-btn');
+      const hidden = document.getElementById('item-photo-data');
+      hidden.value = dataUrl || '';
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function clearItemPhoto() {
+      const input = document.getElementById('item-photo-input');
+      if (input) input.value = '';
+      updateItemPhotoPreview('');
+      showToast('写真を削除しました');
+    }
+
+    function handleItemPhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('画像ファイルを選択してください');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSize = 400;
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > maxSize) {
+              height = Math.round(height * (maxSize / width));
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width = Math.round(width * (maxSize / height));
+              height = maxSize;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          try {
+            const compressed = canvas.toDataURL('image/jpeg', 0.75);
+            updateItemPhotoPreview(compressed);
+            showToast('写真を添付しました');
+          } catch (err) {
+            console.error('画像圧縮エラー:', err);
+            showToast('画像の読み込みに失敗しました');
+          }
+        };
+        img.onerror = () => showToast('画像の読み込みに失敗しました');
+        img.src = e.target.result;
+      };
+      reader.onerror = () => showToast('ファイルの読み込みに失敗しました');
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoLightbox(itemId) {
+      const item = state.inventory.find(i => i.id === itemId);
+      if (!item || !item.photo) return;
+      document.getElementById('photo-lightbox-title').textContent = item.name;
+      const img = document.getElementById('photo-lightbox-img');
+      img.src = item.photo;
+      img.alt = item.name;
+      const modal = document.getElementById('photo-lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoLightbox() {
+      const modal = document.getElementById('photo-lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 在庫モーダル
+    function openItemModal(id = null) {
+      const modal = document.getElementById('item-modal');
+      const deleteBtn = document.getElementById('item-delete-btn');
+      const photoInput = document.getElementById('item-photo-input');
+      if (photoInput) photoInput.value = '';
+      if (id) {
+        const item = state.inventory.find(i => i.id === id);
+        if (!item) return;
+        document.getElementById('item-modal-title').textContent = '在庫を編集';
+        document.getElementById('item-id').value = item.id;
+        document.getElementById('item-name').value = item.name;
+        document.getElementById('item-category').value = item.category;
+        document.getElementById('item-level').value = item.level;
+        document.getElementById('item-staple').checked = !!item.isStaple;
+        updateItemPhotoPreview(item.photo || '');
+        deleteBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('item-modal-title').textContent = '在庫を追加';
+        document.getElementById('item-id').value = '';
+        document.getElementById('item-name').value = '';
+        document.getElementById('item-category').value = '調味料';
+        document.getElementById('item-level').value = '5';
+        document.getElementById('item-staple').checked = false;
+        updateItemPhotoPreview('');
+        deleteBtn.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('item-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('item-id').value;
+      const name = document.getElementById('item-name').value.trim();
+      const category = document.getElementById('item-category').value;
+      const level = parseInt(document.getElementById('item-level').value, 10);
+      const isStaple = document.getElementById('item-staple').checked;
+      const photo = document.getElementById('item-photo-data').value || '';
+      if (!name) return;
+
+      const now = Date.now();
+      if (id) {
+        const item = state.inventory.find(i => i.id === id);
+        if (item) {
+          item.name = name;
+          item.category = category;
+          item.level = level;
+          item.isStaple = isStaple;
+          item.photo = photo;
+          item.updatedAt = now;
+        }
+        if (saveState()) showToast(`「${name}」を更新しました`);
+      } else {
+        state.inventory.push({
+          id: generateId('i'),
+          name,
+          category,
+          level,
+          isStaple,
+          photo,
+          updatedAt: now
+        });
+        if (saveState()) showToast(`「${name}」を追加しました`);
+      }
+      closeItemModal();
+      renderAll();
+    }
+
+    function deleteCurrentItem() {
+      const id = document.getElementById('item-id').value;
+      const item = state.inventory.find(i => i.id === id);
+      if (!item) return;
+      state.inventory = state.inventory.filter(i => i.id !== id);
+      saveState();
+      closeItemModal();
+      renderAll();
+      showToast(`「${item.name}」を削除しました`);
+    }
+
+    // =========================================================================
+    // レシピ管理
+    // =========================================================================
+    function checkIngredientStatus(name) {
+      const found = findInventoryByName(name);
+      if (!found) return { status: 'missing', label: 'ない', level: 0 };
+      if (found.level <= 2) return { status: 'low', label: `少ない(${found.level})`, level: found.level };
+      return { status: 'ok', label: `ある(${found.level})`, level: found.level };
+    }
+
+    function renderRecipes() {
+      const plannedCount = state.recipes.filter(r => r.planned).length;
+      const summaryEl = document.getElementById('planned-summary');
+      document.getElementById('planned-count').textContent = plannedCount;
+      if (plannedCount > 0) summaryEl.classList.remove('hidden');
+      else summaryEl.classList.add('hidden');
+
+      const listEl = document.getElementById('recipes-list');
+      if (state.recipes.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-warm-200 border-dashed">
+            <div class="text-3xl mb-2">🍳</div>
+            <div class="text-sm font-semibold text-charcoal-900">レシピがまだ登録されていません</div>
+            <div class="text-xs text-warm-500 mt-1">「レシピを登録」ボタンからよく作る料理を追加しましょう。</div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.recipes.map(recipe => {
+        const statuses = recipe.ingredients.map(name => ({ name, ...checkIngredientStatus(name) }));
+        const shortages = statuses.filter(s => s.status !== 'ok');
+
+        const chipsHtml = statuses.map(s => {
+          if (s.status === 'ok') {
+            return `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sage-50 text-sage-700 border border-sage-100">✅ ${escapeHtml(s.name)}</span>`;
+          } else if (s.status === 'low') {
+            return `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amberwarm-50 text-amberwarm-600 border border-amberwarm-100">⚠️ ${escapeHtml(s.name)} <span class="text-[10px]">(${s.level})</span></span>`;
+          } else {
+            return `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rust-50 text-rust-600 border border-rust-100">❌ ${escapeHtml(s.name)}</span>`;
+          }
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${recipe.planned ? 'border-sage-600 ring-1 ring-sage-100' : 'border-warm-200'} shadow-sm flex flex-col gap-3.5 transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-charcoal-900">${escapeHtml(recipe.name)}</h3>
+                ${recipe.memo ? `<p class="text-xs text-warm-500 mt-0.5">${escapeHtml(recipe.memo)}</p>` : ''}
+              </div>
+              <button type="button" onclick="openRecipeModal('${escapeAttr(recipe.id)}')" class="p-1.5 text-warm-500 hover:text-charcoal-900 hover:bg-warm-100 rounded-lg transition-all shrink-0" title="編集">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${chipsHtml}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-warm-100 mt-auto">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" ${recipe.planned ? 'checked' : ''} onchange="toggleRecipePlanned('${escapeAttr(recipe.id)}')" class="w-4 h-4 accent-sage-600 rounded">
+                <span class="text-xs font-semibold ${recipe.planned ? 'text-sage-700' : 'text-warm-700'}">作る予定（自動連動）</span>
+              </label>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="searchRecipeWithGeminiById('${escapeAttr(recipe.id)}')" class="whitespace-nowrap px-2.5 py-1.5 bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold rounded-lg flex items-center gap-1 transition-all active:scale-95" title="この料理名でGeminiに質問する">
+                  <svg class="w-3.5 h-3.5 text-terracotta-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                  </svg>
+                  Geminiで調べる
+                </button>
+                ${shortages.length > 0 ? `
+                  <button type="button" onclick="addRecipeShortagesToShopping('${escapeAttr(recipe.id)}')" class="whitespace-nowrap px-3 py-1.5 bg-warm-100 hover:bg-warm-200 text-charcoal-900 text-xs font-semibold rounded-lg transition-all active:scale-95">
+                    不足 ${shortages.length}品を買い物へ追加
+                  </button>
+                ` : `
+                  <span class="whitespace-nowrap text-xs font-semibold text-sage-700">✨ すべて揃っています</span>
+                `}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('コピーエラー:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function searchRecipeWithGemini(recipeName) {
+      const name = String(recipeName || '').trim();
+      if (!name) {
+        showToast('料理名を入力してから押してください');
+        return;
+      }
+      const prompt = `「${name}」の美味しい作り方と、失敗しないコツを教えてください。`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(prompt).catch(() => fallbackCopyText(prompt));
+      } else {
+        fallbackCopyText(prompt);
+      }
+      showToast(`「${name}」の質問文をコピーしました。Geminiに貼り付けてください`);
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    }
+
+    function searchRecipeWithGeminiById(id) {
+      const recipe = state.recipes.find(r => r.id === id);
+      if (recipe) searchRecipeWithGemini(recipe.name);
+    }
+
+    function searchRecipeWithGeminiFromModal() {
+      const input = document.getElementById('recipe-name');
+      searchRecipeWithGemini(input ? input.value : '');
+    }
+
+    function toggleRecipePlanned(id) {
+      const recipe = state.recipes.find(r => r.id === id);
+      if (!recipe) return;
+      recipe.planned = !recipe.planned;
+      saveState();
+      renderAll();
+      showToast(recipe.planned ? `「${recipe.name}」の不足分を買い物リストへ反映しました` : `「${recipe.name}」の予定を解除しました`);
+    }
+
+    function addRecipeShortagesToShopping(id) {
+      const recipe = state.recipes.find(r => r.id === id);
+      if (!recipe) return;
+      let added = 0;
+      recipe.ingredients.forEach(name => {
+        const st = checkIngredientStatus(name);
+        if (st.status !== 'ok') {
+          const exists = state.shoppingExtraRecipeItems.some(x => x.name.toLowerCase() === name.toLowerCase() && x.source === recipe.name);
+          if (!exists) {
+            state.shoppingExtraRecipeItems.push({ name, source: recipe.name });
+            added++;
+          }
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(added > 0 ? `${added}品の不足分を追加しました` : 'すでに買い物リストに入っています');
+    }
+
+    // レシピモーダル
+    function openRecipeModal(id = null) {
+      const modal = document.getElementById('recipe-modal');
+      const deleteBtn = document.getElementById('recipe-delete-btn');
+      if (id) {
+        const recipe = state.recipes.find(r => r.id === id);
+        if (!recipe) return;
+        document.getElementById('recipe-modal-title').textContent = 'レシピを編集';
+        document.getElementById('recipe-id').value = recipe.id;
+        document.getElementById('recipe-name').value = recipe.name;
+        document.getElementById('recipe-ingredients').value = recipe.ingredients.join('\n');
+        document.getElementById('recipe-memo').value = recipe.memo || '';
+        deleteBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('recipe-modal-title').textContent = 'レシピを登録';
+        document.getElementById('recipe-id').value = '';
+        document.getElementById('recipe-name').value = '';
+        document.getElementById('recipe-ingredients').value = '';
+        document.getElementById('recipe-memo').value = '';
+        deleteBtn.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRecipeModal() {
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveRecipe(e) {
+      e.preventDefault();
+      const id = document.getElementById('recipe-id').value;
+      const name = document.getElementById('recipe-name').value.trim();
+      const rawIng = document.getElementById('recipe-ingredients').value;
+      const memo = document.getElementById('recipe-memo').value.trim();
+
+      const ingredients = [...new Set(
+        rawIng.split(/[,、\n]+/).map(s => s.trim()).filter(Boolean)
+      )];
+      if (!name || ingredients.length === 0) return;
+
+      if (id) {
+        const recipe = state.recipes.find(r => r.id === id);
+        if (recipe) {
+          recipe.name = name;
+          recipe.ingredients = ingredients;
+          recipe.memo = memo;
+        }
+        showToast(`「${name}」を更新しました`);
+      } else {
+        state.recipes.push({
+          id: generateId('r'),
+          name,
+          ingredients,
+          memo,
+          planned: false
+        });
+        showToast(`「${name}」を登録しました`);
+      }
+      saveState();
+      closeRecipeModal();
+      renderAll();
+    }
+
+    function deleteCurrentRecipe() {
+      const id = document.getElementById('recipe-id').value;
+      const recipe = state.recipes.find(r => r.id === id);
+      if (!recipe) return;
+      state.recipes = state.recipes.filter(r => r.id !== id);
+      saveState();
+      closeRecipeModal();
+      renderAll();
+      showToast(`「${recipe.name}」を削除しました`);
+    }
+
+    // =========================================================================
+    // 買い物リスト（自動統合集計）
+    // =========================================================================
+    function buildAggregatedShoppingList() {
+      const map = new Map();
+      const threshold = state.settings.stapleThreshold;
+
+      const ensure = (name) => {
+        const key = String(name).trim().toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name: String(name).trim(),
+            reasons: [],
+            isManual: false,
+            invItem: findInventoryByName(name)
+          });
+        }
+        return map.get(key);
+      };
+
+      // 1. 定番品の自動補充
+      state.inventory.forEach(item => {
+        if (item.isStaple && item.level <= threshold) {
+          const entry = ensure(item.name);
+          entry.reasons.push({ type: 'staple', label: `定番・残量${item.level}` });
+        }
+      });
+
+      // 2. 「作る予定」のレシピ不足分
+      state.recipes.filter(r => r.planned).forEach(recipe => {
+        recipe.ingredients.forEach(ing => {
+          const st = checkIngredientStatus(ing);
+          if (st.status !== 'ok') {
+            const entry = ensure(ing);
+            if (!entry.reasons.some(r => r.type === 'recipe' && r.label === recipe.name)) {
+              entry.reasons.push({ type: 'recipe', label: recipe.name });
+            }
+          }
+        });
+      });
+
+      // 2b. 個別ボタンで追加されたレシピ不足分
+      state.shoppingExtraRecipeItems.forEach(extra => {
+        const entry = ensure(extra.name);
+        if (!entry.reasons.some(r => r.type === 'recipe' && r.label === extra.source)) {
+          entry.reasons.push({ type: 'recipe', label: extra.source });
+        }
+      });
+
+      // 3. 手動追加
+      state.shoppingManual.forEach(m => {
+        const entry = ensure(m.name);
+        entry.isManual = true;
+        if (!entry.reasons.some(r => r.type === 'manual')) {
+          entry.reasons.push({ type: 'manual', label: '手動メモ' });
+        }
+      });
+
+      return Array.from(map.values());
+    }
+
+    function renderShopping() {
+      const list = buildAggregatedShoppingList();
+      const uncheckedCount = list.filter(item => !state.shoppingChecked[item.key]).length;
+      const checkedCount = list.length - uncheckedCount;
+
+      // バッジ更新
+      ['badge-pc-shopping', 'badge-mob-shopping'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (!badge) return;
+        if (uncheckedCount > 0) {
+          badge.textContent = uncheckedCount;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+
+      const applyBtn = document.getElementById('btn-apply-checked');
+      applyBtn.disabled = checkedCount === 0;
+      applyBtn.innerHTML = checkedCount > 0
+        ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> 購入済み(${checkedCount})を在庫に反映`
+        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> 購入済みを在庫に反映`;
+
+      const container = document.getElementById('shopping-list-container');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-warm-200 border-dashed">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl overflow-hidden shadow-sm">
+              <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <rect width="128" height="128" rx="28" fill="#A7BEA9"/>
+                <path d="M36 62L48 34C50 29 54 27 59 27H69C74 27 78 29 80 34L92 62" fill="none" stroke="#FAF7F0" stroke-width="7" stroke-linecap="round"/>
+                <rect x="51" y="23" width="26" height="8" rx="4" fill="#D95F43" stroke="#FAF7F0" stroke-width="2.5"/>
+                <g fill="#FAF7F0">
+                  <path d="M48 42h9v5l4 5v12H44V52l4-5z"/>
+                  <path d="M71 45l14 4-3 15H68z"/>
+                </g>
+                <g fill="#D95F43">
+                  <rect x="47" y="52" width="11" height="6" rx="1.5"/>
+                  <path d="M72 52l9 2.5-1.5 5.5-9-2.5z"/>
+                </g>
+                <rect x="22" y="58" width="84" height="10" rx="5" fill="#FAF7F0"/>
+                <path d="M29 68H99L92 98C91 102 88 104 84 104H44C40 104 37 102 36 98Z" fill="none" stroke="#FAF7F0" stroke-width="6" stroke-linejoin="round"/>
+                <rect x="29" y="68" width="70" height="4" fill="#D95F43"/>
+                <rect x="39" y="98" width="50" height="4" rx="2" fill="#D95F43"/>
+                <path d="M45 72v26M64 72v26M83 72v26M34 83h60" stroke="#FAF7F0" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="text-sm font-bold text-charcoal-900">今すぐ買うものはありません！</div>
+            <div class="text-xs text-warm-500 mt-1">定番品の残量が減るか、レシピの「作る予定」をオンにすると自動でここに追加されます。</div>
+          </div>`;
+        return;
+      }
+
+      list.sort((a, b) => {
+        const ca = !!state.shoppingChecked[a.key];
+        const cb = !!state.shoppingChecked[b.key];
+        if (ca !== cb) return ca ? 1 : -1;
+        return a.name.localeCompare(b.name, 'ja');
+      });
+
+      container.innerHTML = list.map(item => {
+        const checked = !!state.shoppingChecked[item.key];
+        const badges = item.reasons.map(r => {
+          if (r.type === 'staple') {
+            return `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amberwarm-100 text-amberwarm-600">${escapeHtml(r.label)}</span>`;
+          } else if (r.type === 'recipe') {
+            return `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sage-100 text-sage-700">🍳 ${escapeHtml(r.label)}</span>`;
+          } else {
+            return `<span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-warm-100 text-warm-700">手動</span>`;
+          }
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-warm-200 shadow-sm flex items-center gap-3.5 transition-all ${checked ? 'opacity-60 bg-warm-50' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingCheck('${escapeAttr(item.key)}')" class="w-5 h-5 accent-sage-600 rounded cursor-pointer shrink-0">
+            <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleShoppingCheck('${escapeAttr(item.key)}')">
+              <div class="text-sm sm:text-base font-bold text-charcoal-900 ${checked ? 'line-through text-warm-500' : ''}">${escapeHtml(item.name)}</div>
+              <div class="flex flex-wrap gap-1.5 mt-1.5">${badges}</div>
+            </div>
+            ${item.isManual ? `
+              <button type="button" onclick="removeManualItem('${escapeAttr(item.key)}')" class="p-2 text-warm-400 hover:text-rust-600 rounded-lg transition-all shrink-0" title="削除">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function toggleShoppingCheck(key) {
+      state.shoppingChecked[key] = !state.shoppingChecked[key];
+      saveState();
+      renderShopping();
+    }
+
+    function addManualShoppingItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('manual-shopping-input');
+      const name = input.value.trim();
+      if (!name) return;
+      state.shoppingManual.push({ id: generateId('m'), name });
+      state.shoppingChecked[name.toLowerCase()] = false;
+      input.value = '';
+      saveState();
+      renderShopping();
+      showToast(`「${name}」を追加しました`);
+    }
+
+    function removeManualItem(key) {
+      state.shoppingManual = state.shoppingManual.filter(m => m.name.trim().toLowerCase() !== key);
+      delete state.shoppingChecked[key];
+      saveState();
+      renderShopping();
+    }
+
+    function applyCheckedToInventory() {
+      const list = buildAggregatedShoppingList();
+      const checkedItems = list.filter(item => state.shoppingChecked[item.key]);
+      if (checkedItems.length === 0) return;
+
+      let replenishedCount = 0;
+      let newlyAddedCount = 0;
+      const now = Date.now();
+
+      checkedItems.forEach(item => {
+        const inv = findInventoryByName(item.name);
+        if (inv) {
+          inv.level = 5;
+          inv.updatedAt = now;
+          replenishedCount++;
+        } else if (!item.isManual) {
+          state.inventory.push({
+            id: generateId('i'),
+            name: item.name,
+            category: '食材',
+            level: 5,
+            isStaple: false,
+            photo: '',
+            updatedAt: now
+          });
+          newlyAddedCount++;
+        }
+
+        state.shoppingManual = state.shoppingManual.filter(m => m.name.trim().toLowerCase() !== item.key);
+        state.shoppingExtraRecipeItems = state.shoppingExtraRecipeItems.filter(x => x.name.trim().toLowerCase() !== item.key);
+        delete state.shoppingChecked[item.key];
+      });
+
+      saveState();
+      renderAll();
+      showToast(`在庫に反映しました！（補充:${replenishedCount}品 / 新規:${newlyAddedCount}品）`);
+    }
+
+    function copyShoppingList() {
+      const list = buildAggregatedShoppingList().filter(item => !state.shoppingChecked[item.key]);
+      if (list.length === 0) {
+        showToast('コピーする未購入アイテムがありません');
+        return;
+      }
+      const text = '【Pocket Pantry 買い物リスト】\n' + list.map(item => `□ ${item.name}`).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('買い物リストをコピーしました！'))
+          .catch(() => {
+            fallbackCopyText(text);
+            showToast('買い物リストをコピーしました！');
+          });
+      } else {
+        fallbackCopyText(text);
+        showToast('買い物リストをコピーしました！');
+      }
+    }
+
+    // =========================================================================
+    // 設定 & バックアップ
+    // =========================================================================
+    function renderSettings() {
+      const t = state.settings.stapleThreshold;
+      const b1 = document.getElementById('threshold-btn-1');
+      const b2 = document.getElementById('threshold-btn-2');
+      if (!b1 || !b2) return;
+      if (t === 1) {
+        b1.className = 'p-3.5 rounded-xl border-2 text-left transition-all border-charcoal-900 bg-charcoal-900 text-white';
+        b2.className = 'p-3.5 rounded-xl border-2 text-left transition-all border-warm-200 bg-warm-50 text-charcoal-900 hover:border-warm-300';
+      } else {
+        b2.className = 'p-3.5 rounded-xl border-2 text-left transition-all border-charcoal-900 bg-charcoal-900 text-white';
+        b1.className = 'p-3.5 rounded-xl border-2 text-left transition-all border-warm-200 bg-warm-50 text-charcoal-900 hover:border-warm-300';
+      }
+    }
+
+    function setStapleThreshold(val) {
+      state.settings.stapleThreshold = val;
+      saveState();
+      renderAll();
+      showToast(`補充基準を「残量 ${val} 以下」に変更しました`);
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pocket-pantry-backup-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('バックアップを書き出しました');
+    }
+
+    function importData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.inventory || !parsed.recipes) throw new Error('invalid');
+          state = {
+            settings: parsed.settings || { stapleThreshold: 2, inventoryFilter: 'すべて', inventorySort: 'name', quickFilter: null },
+            inventory: parsed.inventory,
+            recipes: parsed.recipes,
+            shoppingManual: parsed.shoppingManual || [],
+            shoppingExtraRecipeItems: parsed.shoppingExtraRecipeItems || [],
+            shoppingChecked: parsed.shoppingChecked || {}
+          };
+          saveState();
+          renderAll();
+          showToast('データを読み込みました！');
+        } catch (err) {
+          showToast('ファイルの形式が正しくありません');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetConfirm() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetConfirm() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state = getDefaultData();
+      saveState();
+      closeResetConfirm();
+      renderAll();
+      showToast('初期データにリセットしました');
+    }
+
+    function renderAll() {
+      renderInventory();
+      renderRecipes();
+      renderShopping();
+      renderSettings();
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('inventory');
+    });
+  </script>
